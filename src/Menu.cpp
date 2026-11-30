@@ -35,15 +35,28 @@ void LoadMenu(sf::RenderWindow &window)
         return;
     }
 
+    sf::Texture MenuBaseTexture;
+    if (!MenuBaseTexture.loadFromFile("assets/Menu.png"))
+    {
+        cout << "No se pudo cargar el wallpaper." << endl;
+        return;
+    }
+
+    sf::Sprite MenuBase(MenuBaseTexture);
     sf::Sprite sprite(texture);
+
     const sf::Vector2u wallpaperSize = texture.getSize();
     const sf::Vector2u windowSize = window.getSize();
     sprite.setScale({static_cast<float>(windowSize.x) / static_cast<float>(wallpaperSize.x),
                      static_cast<float>(windowSize.y) / static_cast<float>(wallpaperSize.y)});
+    MenuBase.setScale({0.5f, 0.5f});
+    MenuBase.setPosition({480.f, 270.f});
+
+    sf::Clock delayClock;
 
     while (window.isOpen())
     {
-        bool exitWallpaper = false;
+        bool exitMenu = false;
 
         while (const std::optional event = window.pollEvent())
         {
@@ -53,19 +66,24 @@ void LoadMenu(sf::RenderWindow &window)
                 return;
             }
 
-            if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>())
+            if (delayClock.getElapsedTime() >= sf::seconds(1.f))
             {
-                if (keyPressed->code == sf::Keyboard::Key::Space)
-                    exitWallpaper = true;
+                if (const auto *keyPressed =
+                        event->getIf<sf::Event::KeyPressed>())
+                {
+                    if (keyPressed->code == sf::Keyboard::Key::Space)
+                        exitMenu = true;
+                }
             }
         }
 
-        if (exitWallpaper == true)
+        if (exitMenu == true)
             return;
 
         window.clear(sf::Color(30, 30, 45));
         window.setView(window.getDefaultView());
         window.draw(sprite);
+        window.draw(MenuBase);
         window.display();
     }
 }
