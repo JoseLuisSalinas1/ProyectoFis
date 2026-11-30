@@ -10,5 +10,11 @@
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -g -std=gnu++17 -o CMakeFiles\\ProyectoFis.dir\\src\\Wallpaper.cpp.obj -c C:\\Users\\josel\\Downloads\\ProyectoFis\\src\\Wallpaper.cpp",
   "file": "C:/Users/josel/Downloads/ProyectoFis/src/Wallpaper.cpp",
   "output": "C:/Users/josel/Downloads/ProyectoFis/build/CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj"
+},
+{
+  "directory": "C:/Users/josel/Downloads/ProyectoFis/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -g -std=gnu++17 -o CMakeFiles\\ProyectoFis.dir\\src\\Menu.cpp.obj -c C:\\Users\\josel\\Downloads\\ProyectoFis\\src\\Menu.cpp",
+  "file": "C:/Users/josel/Downloads/ProyectoFis/src/Menu.cpp",
+  "output": "C:/Users/josel/Downloads/ProyectoFis/build/CMakeFiles/ProyectoFis.dir/src/Menu.cpp.obj"
 }
 ]

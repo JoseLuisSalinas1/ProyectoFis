@@ -1,15 +1,5 @@
 # ninja log v7
-46	4197	8171032394028338	CMakeFiles/ProyectoFis.dir/src/main.cpp.obj	ae45ae0248a72eb6
-4198	4540	8171032435538572	ProyectoFis.exe	87af8bebc5a079b7
-51	4187	8171032394068350	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
-9	3136	8177489968946080	CMakeFiles/ProyectoFis.dir/src/main.cpp.obj	ae45ae0248a72eb6
-3137	3646	8177490000218458	ProyectoFis.exe	87af8bebc5a079b7
-43	2527	8177491039773625	CMakeFiles/ProyectoFis.dir/src/main.cpp.obj	ae45ae0248a72eb6
-2528	2718	8177491064622593	ProyectoFis.exe	87af8bebc5a079b7
-56	1388	8177526157241145	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
-52	1390	8177526157201151	CMakeFiles/ProyectoFis.dir/src/main.cpp.obj	ae45ae0248a72eb6
-1391	1725	8177526170583164	ProyectoFis.exe	87af8bebc5a079b7
-33	812	8177527066275255	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
-812	940	8177527074066416	ProyectoFis.exe	87af8bebc5a079b7
-29	793	8177527460497660	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
-793	914	8177527468137610	ProyectoFis.exe	87af8bebc5a079b7
+19	812	8177536840906165	CMakeFiles/ProyectoFis.dir/src/main.cpp.obj	ae45ae0248a72eb6
+785	925	8177538115287177	ProyectoFis.exe	8954f332c499de04
+24	855	8177536840956172	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
+32	785	8177538107761867	CMakeFiles/ProyectoFis.dir/src/Menu.cpp.obj	ff9b6ee7335e8046

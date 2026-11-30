@@ -1,1 +1,71 @@
+#include <SFML/Graphics.hpp>
+#include <iostream>
+#include <random>
+#include "../include/Wallpaper.hpp"
+using namespace std;
 
+void LoadMenu(sf::RenderWindow &window)
+{
+    random_device rd;
+    mt19937 generator(rd());
+    uniform_int_distribution<int> distribution(4, 7);
+    int wallpaperNumber = distribution(generator);
+
+    const char *wallpaperPath = nullptr;
+    switch (wallpaperNumber)
+    {
+    case 4:
+        wallpaperPath = "assets/Wallpapers/Wallpaper4.jpg";
+        break;
+    case 5:
+        wallpaperPath = "assets/Wallpapers/Wallpaper5.jpg";
+        break;
+    case 6:
+        wallpaperPath = "assets/Wallpapers/Wallpaper6.jpg";
+        break;
+    case 7:
+        wallpaperPath = "assets/Wallpapers/Wallpaper7.jpg";
+        break;
+    }
+
+    sf::Texture texture;
+    if (!wallpaperPath || !texture.loadFromFile(wallpaperPath))
+    {
+        cout << "No se pudo cargar el wallpaper." << endl;
+        return;
+    }
+
+    sf::Sprite sprite(texture);
+    const sf::Vector2u wallpaperSize = texture.getSize();
+    const sf::Vector2u windowSize = window.getSize();
+    sprite.setScale({static_cast<float>(windowSize.x) / static_cast<float>(wallpaperSize.x),
+                     static_cast<float>(windowSize.y) / static_cast<float>(wallpaperSize.y)});
+
+    while (window.isOpen())
+    {
+        bool exitWallpaper = false;
+
+        while (const std::optional event = window.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+            {
+                window.close();
+                return;
+            }
+
+            if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>())
+            {
+                if (keyPressed->code == sf::Keyboard::Key::Space)
+                    exitWallpaper = true;
+            }
+        }
+
+        if (exitWallpaper == true)
+            return;
+
+        window.clear(sf::Color(30, 30, 45));
+        window.setView(window.getDefaultView());
+        window.draw(sprite);
+        window.display();
+    }
+}

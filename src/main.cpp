@@ -17,6 +17,7 @@ int main()
     window.setFramerateLimit(60);
     
     LoadRandomWallpaper(window);
+    LoadMenu(window);
 
     sf::View camera;
     camera = window.getDefaultView();

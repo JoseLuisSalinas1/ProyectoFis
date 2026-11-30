@@ -11,6 +11,8 @@ find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 add_executable(ProyectoFis
     src/main.cpp
     src/Wallpaper.cpp
+    src/Menu.cpp
+
 )
 
 target_link_libraries(ProyectoFis PRIVATE
