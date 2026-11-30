@@ -21,7 +21,7 @@ void LoadRandomWallpaper(sf::RenderWindow &window)
         wallpaperPath = "assets/Wallpapers/Wallpaper2.jpg";
         break;
     case 3:
-        wallpaperPath = "assets/Wallpapers/Wallpaper3.jpg";
+        wallpaperPath = "assets/Wallpapers/Wallpaper3.png";
         break;
     }
 
