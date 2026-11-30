@@ -3,4 +3,4 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 
-std::optional<sf::Sprite> LoadRandomWallpaper(sf::Texture& texture);
+void LoadRandomWallpaper(sf::RenderWindow& window);

@@ -16,8 +16,7 @@ int main()
     sf::RenderWindow window(sf::VideoMode({1920, 1080}), "Soot & Shrapnel");
     window.setFramerateLimit(60);
     
-    sf::Texture wallpaperTexture;
-    std::optional<sf::Sprite> wallpaper = LoadRandomWallpaper(wallpaperTexture);
+    LoadRandomWallpaper(window);
 
     sf::View camera;
     camera = window.getDefaultView();
@@ -64,7 +63,7 @@ int main()
 
     sf::Sprite Ocean(OceanTexture);
     // Ocean.setScale({0.15f, 0.15f});
-    Ocean.setTextureRect(sf::IntRect({0, 0}, {5000, 5000}));
+    Ocean.setTextureRect(sf::IntRect({-5000, -5000}, {10000, 10000}));
     // Ocean.setScale({0.3f, 0.3f});
 
     while (window.isOpen())
@@ -116,10 +115,6 @@ int main()
 
         window.clear(sf::Color(30, 30, 45));
         window.setView(window.getDefaultView());
-        if (wallpaper)
-        {
-            window.draw(*wallpaper);
-        }
         window.setView(camera);
         window.draw(Ocean);
         window.draw(ship);

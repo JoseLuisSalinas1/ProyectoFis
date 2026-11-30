@@ -2,15 +2,16 @@
 #include <iostream>
 #include <random>
 #include "../include/Wallpaper.hpp"
+using namespace std;
 
-std::optional<sf::Sprite> LoadRandomWallpaper(sf::Texture& texture)
+void LoadRandomWallpaper(sf::RenderWindow &window)
 {
-    std::random_device rd;
-    std::mt19937 generator(rd());
-    std::uniform_int_distribution<int> distribution(1, 7);
+    random_device rd;
+    mt19937 generator(rd());
+    uniform_int_distribution<int> distribution(1, 3);
     int wallpaperNumber = distribution(generator);
 
-    const char* wallpaperPath = nullptr;
+    const char *wallpaperPath = nullptr;
     switch (wallpaperNumber)
     {
     case 1:
@@ -22,33 +23,46 @@ std::optional<sf::Sprite> LoadRandomWallpaper(sf::Texture& texture)
     case 3:
         wallpaperPath = "assets/Wallpapers/Wallpaper3.jpg";
         break;
-    case 4:
-        wallpaperPath = "assets/Wallpapers/Wallpaper4.jpg";
-        break;
-    case 5:
-        wallpaperPath = "assets/Wallpapers/Wallpaper5.png";
-        break;
-    case 6:
-        wallpaperPath = "assets/Wallpapers/Wallpaper6.jpg";
-        break;
-    case 7:
-        wallpaperPath = "assets/Wallpapers/Wallpaper7.jpg";
-        break;
     }
 
+    sf::Texture texture;
     if (!wallpaperPath || !texture.loadFromFile(wallpaperPath))
     {
-        std::cout << "No se pudo cargar el wallpaper." << std::endl;
-        return std::nullopt;
+        cout << "No se pudo cargar el wallpaper." << endl;
+        return;
     }
 
     sf::Sprite sprite(texture);
-    const sf::Vector2u size = texture.getSize();
-    sprite.setScale({
-        1920.f / static_cast<float>(size.x),
-        1080.f / static_cast<float>(size.y)
-    });
-    sprite.setPosition({0.f, 0.f});
+    const sf::Vector2u wallpaperSize = texture.getSize();
+    const sf::Vector2u windowSize = window.getSize();
+    sprite.setScale({static_cast<float>(windowSize.x) / static_cast<float>(wallpaperSize.x),
+                     static_cast<float>(windowSize.y) / static_cast<float>(wallpaperSize.y)});
 
-    return sprite;
+    while (window.isOpen())
+    {
+        bool exitWallpaper = false;
+
+        while (const std::optional event = window.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+            {
+                window.close();
+                return;
+            }
+
+            if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>())
+            {
+                if (keyPressed->code == sf::Keyboard::Key::Space)
+                    exitWallpaper = true;
+            }
+        }
+
+        if (exitWallpaper)
+            return;
+
+        window.clear(sf::Color(30, 30, 45));
+        window.setView(window.getDefaultView());
+        window.draw(sprite);
+        window.display();
+    }
 }
