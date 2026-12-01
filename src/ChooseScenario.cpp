@@ -1,45 +1,86 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
-#include <random>
 #include "../include/ChooseScenario.hpp"
+#include "../include/Menu.hpp"
 using namespace std;
 
 void ChooseScenario(sf::RenderWindow &window)
 {
-    random_device rd;
-    mt19937 generator(rd());
-    uniform_int_distribution<int> distribution(1, 3);
-    int wallpaperNumber = distribution(generator);
+    string Language = "AS";
 
-    string wallpaperPath;
-    switch (wallpaperNumber)
-    {
-    case 1:
-        wallpaperPath = "assets/Wallpapers/Wallpaper1.png";
-        break;
-    case 2:
-        wallpaperPath = "assets/Wallpapers/Wallpaper2.jpg";
-        break;
-    case 3:
-        wallpaperPath = "assets/Wallpapers/Wallpaper3.png";
-        break;
-    }
-
-    sf::Texture texture;
-    if (!texture.loadFromFile(wallpaperPath))
+    sf::Texture BackgroundTexture;
+    if (!BackgroundTexture.loadFromFile("assets/ChooseScenarioBackground.jpg"))
     {
         cout << "No se pudo cargar el wallpaper." << endl;
         return;
     }
 
-    sf::Sprite sprite(texture);
-    const sf::Vector2u wallpaperSize = texture.getSize();
+    sf::Texture ReturnTexture;
+    string ReturnPath = "assets/BackButton" + Language + ".png";
+    if (!ReturnTexture.loadFromFile(ReturnPath))
+    {
+        cout << "No se pudo cargar el Background." << endl;
+        return;
+    }
+
+    sf::Texture Scenario1805Texture;
+    if (!Scenario1805Texture.loadFromFile("assets/Scenarios/Scenario1805.png"))
+    {
+        cout << "No se pudo cargar el Scenario1805." << endl;
+        return;
+    }
+
+    sf::Texture Scenario1864Texture;
+    if (!Scenario1864Texture.loadFromFile("assets/Scenarios/Scenario1864.png"))
+    {
+        cout << "No se pudo cargar el Scenario1864." << endl;
+        return;
+    }
+
+    sf::Texture Scenario1942Texture;
+    if (!Scenario1942Texture.loadFromFile("assets/Scenarios/Scenario1942.png"))
+    {
+        cout << "No se pudo cargar el Scenario1942." << endl;
+        return;
+    }
+
+    sf::Texture Scenario1962Texture;
+    if (!Scenario1962Texture.loadFromFile("assets/Scenarios/Scenario1962.png"))
+    {
+        cout << "No se pudo cargar el Scenario1962." << endl;
+        return;
+    }
+
+    sf::Sprite Background(BackgroundTexture);
+    const sf::Vector2u backgroundSize = BackgroundTexture.getSize();
     const sf::Vector2u windowSize = window.getSize();
-    sprite.setScale({static_cast<float>(windowSize.x) / static_cast<float>(wallpaperSize.x),
-                     static_cast<float>(windowSize.y) / static_cast<float>(wallpaperSize.y)});
+    Background.setScale({static_cast<float>(windowSize.x) / static_cast<float>(backgroundSize.x),
+                         static_cast<float>(windowSize.y) / static_cast<float>(backgroundSize.y)});
+
+    sf::Sprite ReturnButton(ReturnTexture);
+    ReturnButton.setScale({0.23f, 0.23f});
+    ReturnButton.setPosition({50.f, 50.f});
+
+    sf::Sprite Scenario1805(Scenario1805Texture);
+    Scenario1805.setScale({0.3f, 0.3f});
+    Scenario1805.setPosition({400.f, 325.f});
+
+    sf::Sprite Scenario1864(Scenario1864Texture);
+    Scenario1864.setScale({0.3f, 0.3f});
+    Scenario1864.setPosition({1200.f, 325.f});
+
+    sf::Sprite Scenario1942(Scenario1942Texture);
+    Scenario1942.setScale({0.3f, 0.3f});
+    Scenario1942.setPosition({400.f, 675.f});
+
+    sf::Sprite Scenario1962(Scenario1962Texture);
+    Scenario1962.setScale({0.3f, 0.3f});
+    Scenario1962.setPosition({1200.f, 675.f});
 
     while (window.isOpen())
     {
+        bool isHoveringScen1864 = false;
+        bool isHoveringScen1962 = false;
         bool exitChooseScenario = false;
 
         while (const std::optional event = window.pollEvent())
@@ -49,20 +90,92 @@ void ChooseScenario(sf::RenderWindow &window)
                 window.close();
                 return;
             }
-
-            if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>())
+            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
             {
-                if (keyPressed->code == sf::Keyboard::Key::Space)
-                    exitChooseScenario = true;
+                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                bool isHoveringReturnB = ReturnButton.getGlobalBounds().contains(mousePosition);
+
+                if (isHoveringReturnB == true)
+                {
+                    LoadMenu(window);
+                }
+            }
+            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+            {
+                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                isHoveringScen1864 = Scenario1864.getGlobalBounds().contains(mousePosition);
+
+                if (isHoveringScen1864 == true)
+                {
+                    LoadMenu(window);
+                }
+            }
+            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+            {
+                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                isHoveringScen1962 = Scenario1962.getGlobalBounds().contains(mousePosition);
+
+                if (isHoveringScen1962 == true)
+                {
+                    LoadMenu(window);
+                }
             }
         }
 
-        if (exitChooseScenario) {
-           return;
+        /// For non-working scenarios:
+        Scenario1805.setColor(sf::Color(110, 110, 110));
+        Scenario1942.setColor(sf::Color(110, 110, 110));
+
+        /// End of non-working scenarios.
+
+        sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+        bool isHoveringReturn = ReturnButton.getGlobalBounds().contains(mousePosition);
+        isHoveringScen1864 = Scenario1864.getGlobalBounds().contains(mousePosition);
+        isHoveringScen1962 = Scenario1962.getGlobalBounds().contains(mousePosition);
+
+        if (exitChooseScenario)
+        {
+            return;
         }
         window.clear(sf::Color(30, 30, 45));
         window.setView(window.getDefaultView());
-        window.draw(sprite);
+        window.draw(Background);
+
+        window.draw(Scenario1805);
+        window.draw(Scenario1942);
+
+        if (isHoveringReturn == true)
+        {
+            ReturnButton.setColor(sf::Color(210, 210, 210));
+            window.draw(ReturnButton);
+        }
+        else
+        {
+            ReturnButton.setColor(sf::Color::White);
+            window.draw(ReturnButton);
+        }
+
+        if (isHoveringScen1864 == true)
+        {
+            Scenario1864.setColor(sf::Color(190, 190, 190));
+            window.draw(Scenario1864);
+        }
+        else
+        {
+            Scenario1864.setColor(sf::Color::White);
+            window.draw(Scenario1864);
+        }
+
+        if (isHoveringScen1962 == true)
+        {
+            Scenario1962.setColor(sf::Color(190, 190, 190));
+            window.draw(Scenario1962);
+        }
+        else
+        {
+            Scenario1962.setColor(sf::Color::White);
+            window.draw(Scenario1962);
+        }
         window.display();
     }
 }

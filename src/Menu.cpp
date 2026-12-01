@@ -146,42 +146,37 @@ void LoadMenu(sf::RenderWindow &window)
 
             if (delayClock.getElapsedTime() >= sf::seconds(1.f))
             {
-                if (const auto *keyPressed =
-                        event->getIf<sf::Event::KeyPressed>())
-                {
-                    if (keyPressed->code == sf::Keyboard::Key::Space)
-                        exitMenu = true;
-                }
-            }
-            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
-            {
-                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
-                bool isHoveringDropdown = LanguageButton.getGlobalBounds().contains(mousePosition);
 
-                if (isHoveringDropdown == true)
+                if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
                 {
-                    drawDropdown = true;
-                }
-            }
-            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
-            {
-                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
-                bool isHoveringExit = ExitButton.getGlobalBounds().contains(mousePosition);
+                    sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                    bool isHoveringDropdown = LanguageButton.getGlobalBounds().contains(mousePosition);
 
-                if (isHoveringExit == true)
-                {
-                    window.close();
-                    return;
+                    if (isHoveringDropdown == true)
+                    {
+                        drawDropdown = true;
+                    }
                 }
-            }
-            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
-            {
-                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
-                bool isHoveringPlay = PlayButton.getGlobalBounds().contains(mousePosition);
-
-                if (isHoveringPlay == true)
+                if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
                 {
-                    ChooseScenario(window);
+                    sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                    bool isHoveringExit = ExitButton.getGlobalBounds().contains(mousePosition);
+
+                    if (isHoveringExit == true)
+                    {
+                        window.close();
+                        return;
+                    }
+                }
+                if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+                {
+                    sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                    bool isHoveringPlay = PlayButton.getGlobalBounds().contains(mousePosition);
+
+                    if (isHoveringPlay == true)
+                    {
+                        ChooseScenario(window);
+                    }
                 }
             }
         }
@@ -227,12 +222,12 @@ void LoadMenu(sf::RenderWindow &window)
         if (isHoveringExit == true)
         {
             window.draw(ExitButtonPressed);
-            ExitButtonPressed.setColor(sf::Color(210, 210, 210));
+            ExitButtonPressed.setColor(sf::Color(170, 170, 170));
         }
         else
         {
             window.draw(ExitButton);
-            ExitButtonPressed.setColor(sf::Color::White);
+            ExitButtonPressed.setColor(sf::Color(210, 210, 210));
         }
         window.display();
     }
