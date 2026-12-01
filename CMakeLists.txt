@@ -12,6 +12,7 @@ add_executable(ProyectoFis
     src/main.cpp
     src/Wallpaper.cpp
     src/Menu.cpp
+    src/ChooseScenario.cpp
 
 )
 

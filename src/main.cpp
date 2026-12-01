@@ -4,6 +4,7 @@
 #include <cmath>
 #include "../include/Wallpaper.hpp"
 #include "../include/Menu.hpp"
+#include "../include/ChooseScenario.hpp"
 using namespace std;
 
 // float ShipMovementWithAngle;
@@ -15,9 +16,10 @@ int main()
     sf::Clock Time;
     sf::RenderWindow window(sf::VideoMode({1920, 1080}), "Soot & Shrapnel");
     window.setFramerateLimit(60);
-    
+
     LoadRandomWallpaper(window);
     LoadMenu(window);
+    ChooseScenario(window);
 
     sf::View camera;
     camera = window.getDefaultView();

@@ -2,13 +2,15 @@
 #include <iostream>
 #include <random>
 #include "../include/Menu.hpp"
+#include "../include/ChooseScenario.hpp"
+
 using namespace std;
 
 void LoadMenu(sf::RenderWindow &window)
 {
     random_device rd;
     mt19937 generator(rd());
-    uniform_int_distribution<int> distribution(4, 7);
+    uniform_int_distribution<int> distribution(4, 6);
     int wallpaperNumber = distribution(generator);
 
     string wallpaperPath;
@@ -20,12 +22,9 @@ void LoadMenu(sf::RenderWindow &window)
         wallpaperPath = "assets/Wallpapers/Wallpaper4.jpg";
         break;
     case 5:
-        wallpaperPath = "assets/Wallpapers/Wallpaper5.png";
-        break;
-    case 6:
         wallpaperPath = "assets/Wallpapers/Wallpaper6.jpg";
         break;
-    case 7:
+    case 6:
         wallpaperPath = "assets/Wallpapers/Wallpaper7.jpg";
         break;
     }
@@ -40,7 +39,7 @@ void LoadMenu(sf::RenderWindow &window)
     sf::Texture MenuBaseTexture;
     if (!MenuBaseTexture.loadFromFile("assets/Menu.png"))
     {
-        cout << "No se pudo cargar el wallpaper." << endl;
+        cout << "No se pudo cargar el MenuBase." << endl;
         return;
     }
 
@@ -48,7 +47,7 @@ void LoadMenu(sf::RenderWindow &window)
     string playButtonPath = "assets/PlayButton" + Language + ".png";
     if (!PlayButtonTexture.loadFromFile(playButtonPath))
     {
-        cout << "No se pudo cargar el wallpaper." << endl;
+        cout << "No se pudo cargar el PlayButton." << endl;
         return;
     }
 
@@ -56,7 +55,38 @@ void LoadMenu(sf::RenderWindow &window)
     string playButtonPressedPath = "assets/PlayButtonPressed" + Language + ".png";
     if (!PlayButtonPressedTexture.loadFromFile(playButtonPressedPath))
     {
-        cout << "No se pudo cargar el wallpaper." << endl;
+        cout << "No se pudo cargar el PlayButtonPressed." << endl;
+        return;
+    }
+
+    sf::Texture ExitButtonTexture;
+    string ExitButtonPath = "assets/ExitButton" + Language + ".png";
+    if (!ExitButtonTexture.loadFromFile(ExitButtonPath))
+    {
+        cout << "No se pudo cargar el ExitButton." << endl;
+        return;
+    }
+
+    sf::Texture ExitButtonPressedTexture;
+    string ExitButtonPressedPath = "assets/ExitButtonPressed" + Language + ".png";
+    if (!ExitButtonPressedTexture.loadFromFile(ExitButtonPressedPath))
+    {
+        cout << "No se pudo cargar el ExitButtonPressed." << endl;
+        return;
+    }
+
+    sf::Texture LanguageButtonTexture;
+    string LanguageButtonPath = "assets/Language" + Language + ".png";
+    if (!LanguageButtonTexture.loadFromFile(LanguageButtonPath))
+    {
+        cout << "No se pudo cargar el LanguageButton." << endl;
+        return;
+    }
+
+    sf::Texture CloseLanguageDropdownTexture;
+    if (!CloseLanguageDropdownTexture.loadFromFile("assets/CloseDropdownButton.png"))
+    {
+        cout << "No se pudo cargar el CloseLanguageDropdown." << endl;
         return;
     }
 
@@ -64,21 +94,43 @@ void LoadMenu(sf::RenderWindow &window)
     sf::Sprite sprite(texture);
     sf::Sprite PlayButton(PlayButtonTexture);
     sf::Sprite PlayButtonPressed(PlayButtonPressedTexture);
+    sf::Sprite LanguageButton(LanguageButtonTexture);
+    sf::Sprite ExitButton(ExitButtonTexture);
+    sf::Sprite ExitButtonPressed(ExitButtonPressedTexture);
+    sf::Sprite LanguageDropdown(MenuBaseTexture);
+    sf::Sprite CloseLanguageDropdown(CloseLanguageDropdownTexture);
 
     const sf::Vector2u wallpaperSize = texture.getSize();
     const sf::Vector2u windowSize = window.getSize();
     sprite.setScale({static_cast<float>(windowSize.x) / static_cast<float>(wallpaperSize.x),
                      static_cast<float>(windowSize.y) / static_cast<float>(wallpaperSize.y)});
+
     MenuBase.setScale({0.5f, 0.5f});
     MenuBase.setPosition({480.f, 270.f});
 
     PlayButton.setScale({0.3f, 0.3f});
     PlayButton.setPosition({714.f, 300.f});
 
+    ExitButton.setScale({0.288f, 0.288f});
+    ExitButton.setPosition({716.f, 400.f});
+
+    ExitButtonPressed.setScale({0.284f, 0.284f});
+    ExitButtonPressed.setPosition({716.f, 400.f});
+
+    LanguageDropdown.setScale({0.31f, 0.3f});
+    LanguageDropdown.setPosition({1350.f, 550.f});
+
     PlayButtonPressed.setScale({0.3f, 0.3f});
     PlayButtonPressed.setPosition({714.f, 300.f});
 
+    LanguageButton.setScale({0.2f, 0.2f});
+    LanguageButton.setPosition({1475.f, 915.f});
+
+    CloseLanguageDropdown.setScale({0.045f, 0.045f});
+    CloseLanguageDropdown.setPosition({1750.f, 570.f});
+
     sf::Clock delayClock;
+    bool drawDropdown = false;
 
     while (window.isOpen())
     {
@@ -101,10 +153,43 @@ void LoadMenu(sf::RenderWindow &window)
                         exitMenu = true;
                 }
             }
+            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+            {
+                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                bool isHoveringDropdown = LanguageButton.getGlobalBounds().contains(mousePosition);
+
+                if (isHoveringDropdown == true)
+                {
+                    drawDropdown = true;
+                }
+            }
+            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+            {
+                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                bool isHoveringExit = ExitButton.getGlobalBounds().contains(mousePosition);
+
+                if (isHoveringExit == true)
+                {
+                    window.close();
+                    return;
+                }
+            }
+            if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+            {
+                sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                bool isHoveringPlay = PlayButton.getGlobalBounds().contains(mousePosition);
+
+                if (isHoveringPlay == true)
+                {
+                    ChooseScenario(window);
+                }
+            }
         }
         sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
         bool isHovering = PlayButton.getGlobalBounds().contains(mousePosition);
+        bool isHoveringLanguage = LanguageButton.getGlobalBounds().contains(mousePosition);
+        bool isHoveringExit = ExitButton.getGlobalBounds().contains(mousePosition);
 
         if (exitMenu == true)
             return;
@@ -113,13 +198,41 @@ void LoadMenu(sf::RenderWindow &window)
         window.setView(window.getDefaultView());
         window.draw(sprite);
         window.draw(MenuBase);
+        if (drawDropdown == true)
+        {
+            window.draw(LanguageDropdown);
+            window.draw(CloseLanguageDropdown);
+        }
+
         if (isHovering == true)
         {
             window.draw(PlayButtonPressed);
+            PlayButtonPressed.setColor(sf::Color(210, 210, 210));
         }
         else
         {
             window.draw(PlayButton);
+            PlayButtonPressed.setColor(sf::Color::White);
+        }
+        if (isHoveringLanguage == true)
+        {
+            window.draw(LanguageButton);
+            LanguageButton.setColor(sf::Color(210, 210, 210));
+        }
+        else
+        {
+            window.draw(LanguageButton);
+            LanguageButton.setColor(sf::Color::White);
+        }
+        if (isHoveringExit == true)
+        {
+            window.draw(ExitButtonPressed);
+            ExitButtonPressed.setColor(sf::Color(210, 210, 210));
+        }
+        else
+        {
+            window.draw(ExitButton);
+            ExitButtonPressed.setColor(sf::Color::White);
         }
         window.display();
     }
