@@ -83,10 +83,11 @@ void LoadMenu(sf::RenderWindow &window)
         return;
     }
 
-    sf::Texture CloseLanguageDropdownTexture;
-    if (!CloseLanguageDropdownTexture.loadFromFile("assets/CloseDropdownButton.png"))
+    sf::Texture BackButtonTexture;
+    string BackButtonPath = "assets/BackButton" + Language + ".png";
+    if (!BackButtonTexture.loadFromFile(BackButtonPath))
     {
-        cout << "No se pudo cargar el CloseLanguageDropdown." << endl;
+        cout << "No se pudo cargar el BackButton." << endl;
         return;
     }
 
@@ -98,7 +99,7 @@ void LoadMenu(sf::RenderWindow &window)
     sf::Sprite ExitButton(ExitButtonTexture);
     sf::Sprite ExitButtonPressed(ExitButtonPressedTexture);
     sf::Sprite LanguageDropdown(MenuBaseTexture);
-    sf::Sprite CloseLanguageDropdown(CloseLanguageDropdownTexture);
+    sf::Sprite BackButton(BackButtonTexture);
 
     const sf::Vector2u wallpaperSize = texture.getSize();
     const sf::Vector2u windowSize = window.getSize();
@@ -126,8 +127,8 @@ void LoadMenu(sf::RenderWindow &window)
     LanguageButton.setScale({0.2f, 0.2f});
     LanguageButton.setPosition({1475.f, 915.f});
 
-    CloseLanguageDropdown.setScale({0.045f, 0.045f});
-    CloseLanguageDropdown.setPosition({1750.f, 570.f});
+    BackButton.setScale({0.045f, 0.045f});
+    BackButton.setPosition({1750.f, 570.f});
 
     sf::Clock delayClock;
     bool drawDropdown = false;
@@ -144,7 +145,7 @@ void LoadMenu(sf::RenderWindow &window)
                 return;
             }
 
-            if (delayClock.getElapsedTime() >= sf::seconds(1.f))
+            if (delayClock.getElapsedTime() >= sf::seconds(0.5f))
             {
 
                 if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
@@ -196,7 +197,7 @@ void LoadMenu(sf::RenderWindow &window)
         if (drawDropdown == true)
         {
             window.draw(LanguageDropdown);
-            window.draw(CloseLanguageDropdown);
+            window.draw(BackButton);
         }
 
         if (isHovering == true)

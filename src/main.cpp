@@ -5,6 +5,7 @@
 #include "../include/Wallpaper.hpp"
 #include "../include/Menu.hpp"
 #include "../include/ChooseScenario.hpp"
+#include "../include/Scenario1864.hpp"
 using namespace std;
 
 // float ShipMovementWithAngle;

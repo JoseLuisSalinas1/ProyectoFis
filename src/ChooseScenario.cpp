@@ -2,6 +2,7 @@
 #include <iostream>
 #include "../include/ChooseScenario.hpp"
 #include "../include/Menu.hpp"
+#include "../include/Scenario1864.hpp"
 using namespace std;
 
 void ChooseScenario(sf::RenderWindow &window)
@@ -107,7 +108,7 @@ void ChooseScenario(sf::RenderWindow &window)
 
                 if (isHoveringScen1864 == true)
                 {
-                    LoadMenu(window);
+                    LoadScenario1864(window);
                 }
             }
             if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
