@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <optional>
 #include <random>
 #include "../include/Menu.hpp"
 #include "../include/ChooseScenario.hpp"
@@ -112,23 +113,23 @@ void LoadMenu(sf::RenderWindow &window)
     PlayButton.setScale({0.3f, 0.3f});
     PlayButton.setPosition({714.f, 300.f});
 
-    ExitButton.setScale({0.288f, 0.288f});
-    ExitButton.setPosition({716.f, 400.f});
+    ExitButton.setScale({0.288, 0.288});
+    ExitButton.setPosition({716, 400});
 
-    ExitButtonPressed.setScale({0.284f, 0.284f});
-    ExitButtonPressed.setPosition({716.f, 400.f});
+    ExitButtonPressed.setScale({0.284, 0.284});
+    ExitButtonPressed.setPosition({716, 400});
 
-    LanguageDropdown.setScale({0.31f, 0.3f});
-    LanguageDropdown.setPosition({1350.f, 550.f});
+    LanguageDropdown.setScale({0.31, 0.3});
+    LanguageDropdown.setPosition({1350, 550});
 
-    PlayButtonPressed.setScale({0.3f, 0.3f});
-    PlayButtonPressed.setPosition({714.f, 300.f});
+    PlayButtonPressed.setScale({0.3, 0.3});
+    PlayButtonPressed.setPosition({714, 300});
 
-    LanguageButton.setScale({0.2f, 0.2f});
-    LanguageButton.setPosition({1475.f, 915.f});
+    LanguageButton.setScale({0.2, 0.2});
+    LanguageButton.setPosition({1475, 915});
 
-    BackButton.setScale({0.045f, 0.045f});
-    BackButton.setPosition({1750.f, 570.f});
+    BackButton.setScale({0.14, 0.14});
+    BackButton.setPosition({1515, 570});
 
     sf::Clock delayClock;
     bool drawDropdown = false;
@@ -179,6 +180,17 @@ void LoadMenu(sf::RenderWindow &window)
                         ChooseScenario(window);
                     }
                 }
+
+                if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+                {
+                    sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+                    bool isHoveringBackButton = BackButton.getGlobalBounds().contains(mousePosition);
+
+                    if (isHoveringBackButton == true)
+                    {
+                        drawDropdown = false;
+                    }
+                }
             }
         }
         sf::Vector2f mousePosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
@@ -186,6 +198,7 @@ void LoadMenu(sf::RenderWindow &window)
         bool isHovering = PlayButton.getGlobalBounds().contains(mousePosition);
         bool isHoveringLanguage = LanguageButton.getGlobalBounds().contains(mousePosition);
         bool isHoveringExit = ExitButton.getGlobalBounds().contains(mousePosition);
+        bool isHoveringBackButton = BackButton.getGlobalBounds().contains(mousePosition);
 
         if (exitMenu == true)
             return;
@@ -197,6 +210,14 @@ void LoadMenu(sf::RenderWindow &window)
         if (drawDropdown == true)
         {
             window.draw(LanguageDropdown);
+            if (isHoveringBackButton == true)
+            {
+                BackButton.setColor(sf::Color(190, 190, 190));
+            }
+            else
+            {
+                BackButton.setColor(sf::Color::White);
+            }
             window.draw(BackButton);
         }
 
