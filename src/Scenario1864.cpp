@@ -13,7 +13,7 @@ struct ship
     float speed = 0.f;
     sf::Vector2f direction{1.f, 0.f};
     double rotation = 0.0;
-    std::size_t speedOrderIndex = 4;
+    int speedOrderIndex = 4;
     string speedOrder = "Stop";
 };
 
@@ -176,7 +176,7 @@ void LoadScenario1864(sf::RenderWindow &window)
     {
         const float deltaTime = frameClock.restart().asSeconds();
         float properRadians = rotation * ((2 * 3.1415926535) / 360);
-        while (const std::optional event = window.pollEvent())
+        while (const optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
             {

@@ -11,7 +11,7 @@ void LoadRandomWallpaper(sf::RenderWindow &window)
     uniform_int_distribution<int> distribution(1, 4);
     int wallpaperNumber = distribution(generator);
 
-    const char *wallpaperPath = nullptr;
+    string wallpaperPath;
     switch (wallpaperNumber)
     {
     case 1:
@@ -29,7 +29,7 @@ void LoadRandomWallpaper(sf::RenderWindow &window)
     }
 
     sf::Texture texture;
-    if (!wallpaperPath || !texture.loadFromFile(wallpaperPath))
+    if (!texture.loadFromFile(wallpaperPath))
     {
         cout << "No se pudo cargar el wallpaper." << endl;
         return;

@@ -1,7 +1,11 @@
 # ninja log v7
 25	755	8183159916323283	CMakeFiles/ProyectoFis.dir/src/main.cpp.obj	ae45ae0248a72eb6
-767	912	8183920558452002	ProyectoFis.exe	67bd209a81108b19
-16	802	8177837149230696	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
-31	890	8183902724307049	CMakeFiles/ProyectoFis.dir/src/Menu.cpp.obj	ff9b6ee7335e8046
+887	1070	8184049347618945	ProyectoFis.exe	67bd209a81108b19
+21	836	8184036805495277	CMakeFiles/ProyectoFis.dir/src/Wallpaper.cpp.obj	1f65440dbeec8729
+19	1264	8184036190799892	CMakeFiles/ProyectoFis.dir/src/Menu.cpp.obj	ff9b6ee7335e8046
 30	766	8183920551082479	CMakeFiles/ProyectoFis.dir/src/ChooseScenario.cpp.obj	4fb46fcececed927
-30	829	8183904369035209	CMakeFiles/ProyectoFis.dir/src/Scenario1864.cpp.obj	e22c33b98bf073d6
+46	887	8184049339207157	CMakeFiles/ProyectoFis.dir/src/Scenario1864.cpp.obj	e22c33b98bf073d6
+23	898	8184430525772694	CMakeFiles/ProyectoFis.dir/src/Scenario1864.cpp.obj	e22c33b98bf073d6
+899	1088	8184430534518643	ProyectoFis.exe	67bd209a81108b19
+26	989	8184431557955584	CMakeFiles/ProyectoFis.dir/src/Scenario1864.cpp.obj	e22c33b98bf073d6
+990	1151	8184431567585230	ProyectoFis.exe	67bd209a81108b19
