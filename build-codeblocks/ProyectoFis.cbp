@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6"/>
+	<Project>
+		<Option title="ProyectoFis"/>
+		<Option makefile_is_custom="1"/>
+		<Option compiler="gcc"/>
+		<Option virtualFolders="CMake Files\;CMake Files\..\;CMake Files\..\..\;CMake Files\..\..\..\;CMake Files\..\..\..\..\;CMake Files\..\..\..\..\msys64\;CMake Files\..\..\..\..\msys64\ucrt64\;CMake Files\..\..\..\..\msys64\ucrt64\lib\;CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\;CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\;"/>
+		<Build>
+			<Target title="all">
+				<Option working_dir="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="C:/msys64/ucrt64/bin/ninja.exe -v all"/>
+					<CompileFile command="C:/msys64/ucrt64/bin/ninja.exe -v &quot;$file&quot;"/>
+					<Clean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+					<DistClean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="ProyectoFis">
+				<Option output="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks/ProyectoFis.exe" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="C:/msys64/ucrt64/include"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../include/c++/16.2.0"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../include/c++/16.2.0/x86_64-w64-mingw32"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../include/c++/16.2.0/backward"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include-fixed"/>
+					<Add directory="C:/msys64/ucrt64/bin/../../ucrt64/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="C:/msys64/ucrt64/bin/ninja.exe -v ProyectoFis"/>
+					<CompileFile command="C:/msys64/ucrt64/bin/ninja.exe -v &quot;$file&quot;"/>
+					<Clean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+					<DistClean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="ProyectoFis/fast">
+				<Option output="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks/ProyectoFis.exe" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="C:/msys64/ucrt64/include"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../include/c++/16.2.0"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../include/c++/16.2.0/x86_64-w64-mingw32"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../include/c++/16.2.0/backward"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include"/>
+					<Add directory="C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/include-fixed"/>
+					<Add directory="C:/msys64/ucrt64/bin/../../ucrt64/include"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="C:/msys64/ucrt64/bin/ninja.exe -v ProyectoFis/fast"/>
+					<CompileFile command="C:/msys64/ucrt64/bin/ninja.exe -v &quot;$file&quot;"/>
+					<Clean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+					<DistClean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="edit_cache">
+				<Option working_dir="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="C:/msys64/ucrt64/bin/ninja.exe -v edit_cache"/>
+					<CompileFile command="C:/msys64/ucrt64/bin/ninja.exe -v &quot;$file&quot;"/>
+					<Clean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+					<DistClean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="rebuild_cache">
+				<Option working_dir="C:/Users/josel/Downloads/ProyectoFis/build-codeblocks"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="C:/msys64/ucrt64/bin/ninja.exe -v rebuild_cache"/>
+					<CompileFile command="C:/msys64/ucrt64/bin/ninja.exe -v &quot;$file&quot;"/>
+					<Clean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+					<DistClean command="C:/msys64/ucrt64/bin/ninja.exe -v clean"/>
+				</MakeCommands>
+			</Target>
+		</Build>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/src/ChooseScenario.cpp">
+			<Option target="ProyectoFis"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/src/Menu.cpp">
+			<Option target="ProyectoFis"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/src/Scenario1864.cpp">
+			<Option target="ProyectoFis"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/src/Wallpaper.cpp">
+			<Option target="ProyectoFis"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/src/main.cpp">
+			<Option target="ProyectoFis"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/CMakeLists.txt">
+			<Option virtualFolder="CMake Files\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLConfig.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLConfigVersion.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLGraphicsSharedTargets-release.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLGraphicsSharedTargets.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLSystemSharedTargets-release.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLSystemSharedTargets.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLWindowSharedTargets-release.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+		<Unit filename="C:/Users/josel/Downloads/ProyectoFis/../../../../msys64/ucrt64/lib/cmake/SFML/SFMLWindowSharedTargets.cmake">
+			<Option virtualFolder="CMake Files\..\..\..\..\msys64\ucrt64\lib\cmake\SFML\"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>

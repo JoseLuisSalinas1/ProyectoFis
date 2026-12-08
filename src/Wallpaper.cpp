@@ -8,7 +8,7 @@ void LoadRandomWallpaper(sf::RenderWindow &window)
 {
     random_device rd;
     mt19937 generator(rd());
-    uniform_int_distribution<int> distribution(1, 3);
+    uniform_int_distribution<int> distribution(1, 4);
     int wallpaperNumber = distribution(generator);
 
     const char *wallpaperPath = nullptr;
@@ -22,6 +22,9 @@ void LoadRandomWallpaper(sf::RenderWindow &window)
         break;
     case 3:
         wallpaperPath = "assets/Wallpapers/Wallpaper3.png";
+        break;
+    case 4:
+        wallpaperPath = "assets/Wallpapers/Wallpaper4.jpg";
         break;
     }
 
@@ -58,8 +61,9 @@ void LoadRandomWallpaper(sf::RenderWindow &window)
         }
 
         if (exitWallpaper)
+        {
             return;
-
+        }
         window.clear(sf::Color(30, 30, 45));
         window.setView(window.getDefaultView());
         window.draw(sprite);

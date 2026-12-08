@@ -11,7 +11,7 @@ void LoadMenu(sf::RenderWindow &window)
 {
     random_device rd;
     mt19937 generator(rd());
-    uniform_int_distribution<int> distribution(4, 6);
+    uniform_int_distribution<int> distribution(5, 6);
     int wallpaperNumber = distribution(generator);
 
     string wallpaperPath;
@@ -19,9 +19,6 @@ void LoadMenu(sf::RenderWindow &window)
 
     switch (wallpaperNumber)
     {
-    case 4:
-        wallpaperPath = "assets/Wallpapers/Wallpaper4.jpg";
-        break;
     case 5:
         wallpaperPath = "assets/Wallpapers/Wallpaper6.jpg";
         break;

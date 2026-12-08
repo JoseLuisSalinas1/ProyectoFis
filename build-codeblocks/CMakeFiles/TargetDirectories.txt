@@ -1,0 +1,3 @@
+C:/Users/josel/Downloads/ProyectoFis/build-codeblocks/CMakeFiles/ProyectoFis.dir
+C:/Users/josel/Downloads/ProyectoFis/build-codeblocks/CMakeFiles/edit_cache.dir
+C:/Users/josel/Downloads/ProyectoFis/build-codeblocks/CMakeFiles/rebuild_cache.dir
