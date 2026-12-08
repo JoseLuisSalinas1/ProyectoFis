@@ -52,6 +52,13 @@ void ChooseScenario(sf::RenderWindow &window)
         return;
     }
 
+    sf::Texture ScenarioSelectionTexture;
+    if (!ScenarioSelectionTexture.loadFromFile("assets/ScenarioSelection.png"))
+    {
+        cout << "No se pudo cargar el ScenarioSelection." << endl;
+        return;
+    }
+
     sf::Sprite Background(BackgroundTexture);
     const sf::Vector2u backgroundSize = BackgroundTexture.getSize();
     const sf::Vector2u windowSize = window.getSize();
@@ -78,6 +85,11 @@ void ChooseScenario(sf::RenderWindow &window)
     Scenario1962.setScale({0.3f, 0.3f});
     Scenario1962.setPosition({1200.f, 675.f});
 
+    sf::Sprite ScenarioSelection(ScenarioSelectionTexture);
+    ScenarioSelection.setScale({0.3f, 0.3f});
+    ScenarioSelection.setPosition({700.f, 90.f});
+    ScenarioSelection.setColor(sf::Color(210, 210, 210));
+
     while (window.isOpen())
     {
         bool isHoveringScen1864 = false;
@@ -98,7 +110,7 @@ void ChooseScenario(sf::RenderWindow &window)
 
                 if (isHoveringReturnB == true)
                 {
-                    return; 
+                    return;
                 }
             }
             if (const auto *mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
@@ -147,7 +159,7 @@ void ChooseScenario(sf::RenderWindow &window)
 
         if (isHoveringReturn == true)
         {
-            ReturnButton.setColor(sf::Color(210, 210, 210));
+            ReturnButton.setColor(sf::Color(190, 190, 190));
             window.draw(ReturnButton);
         }
         else
@@ -177,6 +189,7 @@ void ChooseScenario(sf::RenderWindow &window)
             Scenario1962.setColor(sf::Color::White);
             window.draw(Scenario1962);
         }
+        window.draw(ScenarioSelection);
         window.display();
     }
 }
